@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", async () => {
     const form = document.getElementById("form-laporan");
 
@@ -67,18 +68,40 @@ document.addEventListener("DOMContentLoaded", async () => {
     const search = document.getElementById("search-input");
     const loading = document.getElementById("loading-indicator");
     const empty = document.getElementById("empty-state");
+    const refreshButton = document.querySelector(".refresh");
 
     let data = [];
 
     // ===== Menampilkan Data Laporan =====
-    async function render() {
-        loading.hidden = false;
+    async function render(showLoading = false) {
+        if (showLoading) {
+            loading.hidden = false;
+            tbody.innerHTML = "";
+            empty.hidden = true;
+
+            if (refreshButton) {
+                refreshButton.disabled = true;
+                refreshButton.textContent = "Memuat...";
+            }
+        }
 
         try {
-            data = await loadData(
-                DATA_KEYS.laporan,
-                "../data/laporan.json"
-            );
+            if (showLoading) {
+                const [loadedData] = await Promise.all([
+                    loadData(
+                        DATA_KEYS.laporan,
+                        "../data/laporan.json"
+                    ),
+                    new Promise(resolve => setTimeout(resolve, 400))
+                ]);
+
+                data = loadedData;
+            } else {
+                data = await loadData(
+                    DATA_KEYS.laporan,
+                    "../data/laporan.json"
+                );
+            }
 
             const keyword = search.value.toLowerCase().trim();
 
@@ -105,7 +128,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 }
 
                 return `
-                    <tr>
+                    <tr class="data-row">
                         <td>${escapeHtml(item.id)}</td>
                         <td>${escapeHtml(item.fasilitas)}</td>
                         <td>${escapeHtml(item.lokasi)}</td>
@@ -149,14 +172,25 @@ document.addEventListener("DOMContentLoaded", async () => {
             empty.hidden = true;
 
         } finally {
-            loading.hidden = true;
+            if (showLoading) {
+                loading.hidden = true;
+
+                if (refreshButton) {
+                    refreshButton.disabled = false;
+                    refreshButton.textContent = "↻ Refresh";
+                }
+            }
         }
     }
 
     // ===== Pencarian dan Refresh =====
-    search.addEventListener("input", render);
+    search.addEventListener("input", () => render());
 
-    document.querySelector(".refresh").addEventListener("click", render);
+    if (refreshButton) {
+        refreshButton.addEventListener("click", () => {
+            render(true);
+        });
+    }
 
     // ===== Tombol Ubah Status dan Hapus =====
     tbody.addEventListener("click", event => {
@@ -210,5 +244,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     // ===== Jalankan Saat Halaman Dibuka =====
-    render();
+    render(true);
 });

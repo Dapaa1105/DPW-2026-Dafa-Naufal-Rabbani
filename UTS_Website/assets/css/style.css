@@ -1,3 +1,4 @@
+
 /* ===== 1. Reset & Base ===== */
 * {
     box-sizing: border-box;
@@ -26,7 +27,7 @@ a:hover {
 
 /* ===== 2. Header & Navbar ===== */
 header {
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8 0%, #42a5f5 100%);
     color: #fff;
     padding: 1rem 1.5rem;
     display: flex;
@@ -66,6 +67,7 @@ main {
     margin: 2rem auto;
     padding: 0 1.5rem;
     flex: 1;
+    animation: pageEnter 0.45s ease-out;
 }
 
 section {
@@ -93,10 +95,16 @@ main section:nth-of-type(2) h2 {
 }
 
 main section:nth-of-type(2) article {
-    background-color: #eaf5ff;
+    background: linear-gradient(135deg, #eaf5ff 0%, #c9e4ff 100%);
     border-radius: 8px;
     padding: 1.25rem;
     text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+main section:nth-of-type(2) article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(36, 119, 201, 0.25);
 }
 
 main section:nth-of-type(2) article h3 {
@@ -144,22 +152,24 @@ main section:nth-of-type(2) article p {
 .table-actions a.button {
     display: inline-block;
     padding: 0.35rem 0.7rem;
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8, #42a5f5);
     color: #fff;
     border-radius: 4px;
     font-size: 0.8rem;
     line-height: 1.5;
     text-decoration: none;
     margin: 0;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .table-actions a.button:hover {
-    background-color: #155da8;
+    background: linear-gradient(135deg, #104b89, #2589df);
+    transform: translateY(-2px);
     text-decoration: none;
 }
 
 .refresh {
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8, #42a5f5);
     color: #fff;
     border: none;
     padding: 0.35rem 0.7rem;
@@ -167,15 +177,17 @@ main section:nth-of-type(2) article p {
     font-size: 0.8rem;
     cursor: pointer;
     margin: 0;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .refresh:hover {
-    background-color: #155da8;
+    background: linear-gradient(135deg, #104b89, #2589df);
+    transform: translateY(-2px);
 }
 
 /* Kompatibilitas Tombol Refresh Lama */
 .refresh-button p button {
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8, #42a5f5);
     color: #fff;
     border: none;
     padding: 0.35rem 0.7rem;
@@ -183,10 +195,12 @@ main section:nth-of-type(2) article p {
     font-size: 0.8rem;
     cursor: pointer;
     margin-bottom: 1rem;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .refresh-button p button:hover {
-    background-color: #155da8;
+    background: linear-gradient(135deg, #104b89, #2589df);
+    transform: translateY(-2px);
 }
 
 /* ===== 7. Tabel Data ===== */
@@ -207,7 +221,7 @@ td {
 }
 
 thead {
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8, #42a5f5);
     color: #fff;
 }
 
@@ -227,6 +241,7 @@ td button {
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.85rem;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 td button:first-of-type {
@@ -235,16 +250,18 @@ td button:first-of-type {
 }
 
 td button:first-of-type:hover {
-    background-color: #155da8;
+    background-color: #449d44;
+    transform: translateY(-2px);
 }
 
 td button:last-of-type {
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8, #42a5f5);
     color: #fff;
 }
 
 td button:last-of-type:hover {
-    background-color: #155da8;
+    background: linear-gradient(135deg, #104b89, #2589df);
+    transform: translateY(-2px);
 }
 
 /* Warna Khusus Tombol Aksi */
@@ -254,12 +271,12 @@ td button.btn-edit {
 }
 
 td button.btn-delete {
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8, #42a5f5);
     color: #fff;
 }
 
 td button.btn-status {
-    background-color: #6daee8;
+    background: linear-gradient(135deg, #2477c9, #6daee8);
     color: #fff;
 }
 
@@ -305,17 +322,19 @@ form select:focus {
     padding: 0.6rem 1.5rem;
     border: none;
     border-radius: 4px;
-    background-color: #2477c9;
+    background: linear-gradient(135deg, #155da8, #42a5f5);
     color: #fff;
     font-size: 1rem;
     line-height: 1.5;
     text-decoration: none;
     cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .form-actions button[type="submit"]:hover,
 .form-actions .button-back:hover {
-    background-color: #155da8;
+    background: linear-gradient(135deg, #104b89, #2589df);
+    transform: translateY(-2px);
     text-decoration: none;
 }
 
@@ -346,7 +365,20 @@ pre {
     overflow-x: auto;
 }
 
-/* ===== 12. Responsive: Tablet ===== */
+/* ===== 12. Animasi Perpindahan Halaman ===== */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 13. Responsive: Tablet ===== */
 @media (max-width: 900px) {
     main {
         max-width: 100%;
@@ -357,7 +389,7 @@ pre {
     }
 }
 
-/* ===== 13. Responsive: Mobile ===== */
+/* ===== 14. Responsive: Mobile ===== */
 @media (max-width: 480px) {
     header {
         position: relative;
@@ -403,5 +435,22 @@ pre {
 
     .table-actions {
         flex-wrap: wrap;
+    }
+}
+
+/* ===== 15. Aksesibilitas Animasi ===== */
+@media (prefers-reduced-motion: reduce) {
+    main {
+        animation: none;
+    }
+
+    main section:nth-of-type(2) article,
+    .table-actions a.button,
+    .refresh,
+    .refresh-button p button,
+    td button,
+    .form-actions button[type="submit"],
+    .form-actions .button-back {
+        transition: none;
     }
 }
