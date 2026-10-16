@@ -23,7 +23,7 @@ async function muatDaftarAnggota() {
                 "<td>" + anggota.alamat + "</td>" +
                 "<td>" + anggota.no_hp + "</td>" +
                 "<td>" + anggota.email + "</td>" +
-                "<td>" +
+                "<td>" + 
                 "<button type=\"button\">Edit</button> " +
                 "<button type=\"button\" class=\"btn-hapus\">Hapus</button>" +
                 "</td>";

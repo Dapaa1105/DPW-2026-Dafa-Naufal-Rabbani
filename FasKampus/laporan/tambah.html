@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FasKampus | Tambah Laporan</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>FasKampus</h1>
+        <button type="button" id="nav-toggle-btn" class="nav-toggle-label" aria-label="Menu">&#9776;</button>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Beranda</a></li>
+                <li><a href="../fasilitas/list.html">Data Fasilitas</a></li>
+                <li><a href="list.html">Daftar Laporan</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Tambah Laporan Kerusakan</h2>
+            <form id="form-laporan">
+                <p><label for="fasilitas">Nama Fasilitas</label>
+                    <input type="text" id="fasilitas" name="fasilitas" required>
+                </p>
+                <p><label for="lokasi">Lokasi</label>
+                    <input type="text" id="lokasi" name="lokasi" required>
+                </p>
+                <p><label for="pelapor">Nama Pelapor</label>
+                    <input type="text" id="pelapor" name="pelapor" required>
+                </p>
+                <p><label for="tanggal">Tanggal Laporan</label>
+                    <input type="date" id="tanggal" name="tanggal" required>
+                </p>
+                <p><label for="prioritas">Prioritas</label>
+                    <select id="prioritas" name="prioritas">
+                        <option>Rendah</option>
+                        <option selected>Sedang</option>
+                        <option>Tinggi</option>
+                    </select>
+                </p>
+                <p><label for="status">Status Penanganan</label>
+                    <select id="status" name="status">
+                        <option>Belum Ditangani</option>
+                        <option>Diproses</option>
+                        <option>Selesai</option>
+                    </select>
+                </p>
+                <p><label for="keterangan">Keterangan Kerusakan</label>
+                    <input type="text" id="keterangan" name="keterangan" required>
+                </p>
+                <div class="form-actions">
+                    <button type="submit">Simpan</button>
+                    <a href="list.html" class="button button-back">Kembali</a>
+                </div>
+
+                <p id="form-message" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 FasKampus. &mdash; Sistem Informasi Fasilitas Kampus</p>
+    </footer>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/laporan.js"></script>
+</body>
+
+</html>

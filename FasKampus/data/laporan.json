@@ -1,0 +1,42 @@
+[
+  {
+    "id": "L001",
+    "fasilitas": "Pendingin Ruangan",
+    "lokasi": "Ruang Kelas A202",
+    "pelapor": "Dina Prameswari",
+    "tanggal": "2026-10-10",
+    "prioritas": "Tinggi",
+    "status": "Belum Ditangani",
+    "keterangan": "Pendingin ruangan tidak menyala."
+  },
+  {
+    "id": "L002",
+    "fasilitas": "Papan Tulis",
+    "lokasi": "Ruang Kelas A203",
+    "pelapor": "Rafi Maulana",
+    "tanggal": "2026-10-11",
+    "prioritas": "Sedang",
+    "status": "Diproses",
+    "keterangan": "Papan tulis sulit dibersihkan."
+  },
+  {
+    "id": "L003",
+    "fasilitas": "Access Point Wi-Fi",
+    "lokasi": "Koridor Gedung A",
+    "pelapor": "Nadia Putri",
+    "tanggal": "2026-10-12",
+    "prioritas": "Sedang",
+    "status": "Belum Ditangani",
+    "keterangan": "Sinyal Wi-Fi tidak stabil."
+  },
+  {
+    "id": "L004",
+    "fasilitas": "Proyektor Epson",
+    "lokasi": "Ruang Kelas A201",
+    "pelapor": "Bima Saputra",
+    "tanggal": "2026-10-13",
+    "prioritas": "Rendah",
+    "status": "Selesai",
+    "keterangan": "Tampilan proyektor kurang terang."
+  }
+]

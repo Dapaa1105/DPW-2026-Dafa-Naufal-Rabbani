@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FasKampus | Tambah Fasilitas</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>FasKampus</h1>
+        <button type="button" id="nav-toggle-btn" class="nav-toggle-label" aria-label="Menu">&#9776;</button>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Beranda</a></li>
+                <li><a href="list.html">Data Fasilitas</a></li>
+                <li><a href="../laporan/list.html">Daftar Laporan</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Tambah Fasilitas</h2>
+            <form id="form-fasilitas">
+                <p><label for="nama">Nama Fasilitas</label>
+                    <input type="text" id="nama" name="nama" required>
+                </p>
+                <p><label for="kategori">Kategori</label>
+                    <select id="kategori" name="kategori" required>
+                        <option value="">Pilih kategori</option>
+                        <option>Elektronik</option>
+                        <option>Komputer</option>
+                        <option>Furnitur</option>
+                        <option>Jaringan</option>
+                        <option>Lainnya</option>
+                    </select>
+                </p>
+                <p><label for="lokasi">Lokasi</label>
+                    <input type="text" id="lokasi" name="lokasi" required>
+                </p>
+                <p><label for="kondisi">Kondisi</label>
+                    <select id="kondisi" name="kondisi" required>
+                        <option>Baik</option>
+                        <option>Perlu Perbaikan</option>
+                        <option>Dalam Pemeriksaan</option>
+                    </select>
+                </p>
+                <p><label for="jumlah">Jumlah Unit</label>
+                    <input type="number" id="jumlah" name="jumlah" min="1" value="1" required>
+                </p>
+                <div class="form-actions">
+                    <button type="submit">Simpan</button>
+                    <a href="list.html" class="button button-back">Kembali</a>
+                </div>
+                <p id="form-message" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 FasKampus. &mdash; Sistem Informasi Fasilitas Kampus</p>
+    </footer>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/fasilitas.js"></script>
+</body>
+
+</html>

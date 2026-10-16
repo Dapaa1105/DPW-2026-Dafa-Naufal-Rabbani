@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FasKampus | Daftar Laporan</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>FasKampus</h1>
+        <button type="button" id="nav-toggle-btn" class="nav-toggle-label"
+            aria-label="Menu">&#9776;</button>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Beranda</a></li>
+                <li><a href="../fasilitas/list.html">Data Fasilitas</a></li>
+                <li><a href="list.html">Daftar Laporan</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Daftar Laporan Kerusakan</h2>
+            <div class="search-box">
+                <label for="search-input">Cari Laporan</label>
+                <input type="search" id="search-input" placeholder="Ketik nama laporan...">
+            </div>
+            <div class="table-actions">
+                <a href="tambah.html" class="button">+ Tambah Laporan</a>
+                <button type="button" class="refresh">↻ Refresh</button>
+            </div>
+            <p id="loading-indicator" hidden>Memuat data...</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Fasilitas</th>
+                            <th>Lokasi</th>
+                            <th>Pelapor</th>
+                            <th>Tanggal</th>
+                            <th>Prioritas</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-table-body"></tbody>
+                </table>
+            </div>
+            <p id="empty-state" hidden>Data tidak ditemukan.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 FasKampus. &mdash; Sistem Informasi Fasilitas Kampus</p>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/laporan.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "F001",
+    "nama": "Proyektor Epson",
+    "kategori": "Elektronik",
+    "lokasi": "Ruang Kelas A201",
+    "kondisi": "Baik",
+    "jumlah": 2
+  },
+  {
+    "id": "F002",
+    "nama": "Pendingin Ruangan",
+    "kategori": "Elektronik",
+    "lokasi": "Ruang Kelas A202",
+    "kondisi": "Perlu Perbaikan",
+    "jumlah": 1
+  },
+  {
+    "id": "F003",
+    "nama": "Komputer Laboratorium",
+    "kategori": "Komputer",
+    "lokasi": "Lab Komputer 1",
+    "kondisi": "Baik",
+    "jumlah": 25
+  },
+  {
+    "id": "F004",
+    "nama": "Kursi Kuliah",
+    "kategori": "Furnitur",
+    "lokasi": "Ruang Kelas A201",
+    "kondisi": "Baik",
+    "jumlah": 30
+  },
+  {
+    "id": "F005",
+    "nama": "Papan Tulis",
+    "kategori": "Furnitur",
+    "lokasi": "Ruang Kelas A203",
+    "kondisi": "Perlu Perbaikan",
+    "jumlah": 1
+  },
+  {
+    "id": "F006",
+    "nama": "Printer Laboratorium",
+    "kategori": "Elektronik",
+    "lokasi": "Lab Komputer 1",
+    "kondisi": "Baik",
+    "jumlah": 2
+  },
+  {
+    "id": "F007",
+    "nama": "Meja Dosen",
+    "kategori": "Furnitur",
+    "lokasi": "Ruang Kelas A202",
+    "kondisi": "Baik",
+    "jumlah": 1
+  },
+  {
+    "id": "F008",
+    "nama": "Access Point Wi-Fi",
+    "kategori": "Jaringan",
+    "lokasi": "Koridor Gedung A",
+    "kondisi": "Dalam Pemeriksaan",
+    "jumlah": 3
+  }
+]
