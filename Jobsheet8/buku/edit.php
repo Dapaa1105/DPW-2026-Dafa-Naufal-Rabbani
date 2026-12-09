@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../includes/koneksi.php';
 
@@ -38,32 +37,30 @@ unset($_SESSION['flash']);
 
         <p>
             <label for="judul">Judul</label><br>
-            <input type="text" id="judul" name="judul"
-                   value="<?php echo htmlspecialchars($buku['judul']); ?>" required>
+            <input type="text" id="judul" name="judul" value="<?php echo htmlspecialchars($buku['judul']); ?>" required>
         </p>
 
         <p>
             <label for="pengarang">Pengarang</label><br>
             <input type="text" id="pengarang" name="pengarang"
-                   value="<?php echo htmlspecialchars($buku['pengarang']); ?>" required>
+                value="<?php echo htmlspecialchars($buku['pengarang']); ?>" required>
         </p>
 
         <p>
             <label for="tahun">Tahun Terbit</label><br>
             <input type="number" id="tahun" name="tahun" min="1900" max="2026"
-                   value="<?php echo htmlspecialchars($buku['tahun']); ?>" required>
+                value="<?php echo htmlspecialchars($buku['tahun']); ?>" required>
         </p>
 
         <p>
             <label for="isbn">ISBN</label><br>
-            <input type="text" id="isbn" name="isbn"
-                   value="<?php echo htmlspecialchars($buku['isbn'] ?? ''); ?>">
+            <input type="text" id="isbn" name="isbn" value="<?php echo htmlspecialchars($buku['isbn'] ?? ''); ?>">
         </p>
 
         <p>
             <label for="stok">Stok</label><br>
-            <input type="number" id="stok" name="stok" min="0"
-                   value="<?php echo htmlspecialchars($buku['stok']); ?>" required>
+            <input type="number" id="stok" name="stok" min="0" value="<?php echo htmlspecialchars($buku['stok']); ?>"
+                required>
         </p>
 
         <p>
@@ -72,9 +69,8 @@ unset($_SESSION['flash']);
                 <?php
                 $kategoriList = ['fiksi', 'non-fiksi', 'referensi'];
                 foreach ($kategoriList as $kategori):
-                ?>
-                    <option value="<?php echo $kategori; ?>"
-                        <?php echo ($buku['kategori'] === $kategori) ? 'selected' : ''; ?>>
+                    ?>
+                    <option value="<?php echo $kategori; ?>" <?php echo ($buku['kategori'] === $kategori) ? 'selected' : ''; ?>>
                         <?php echo ucfirst($kategori); ?>
                     </option>
                 <?php endforeach; ?>
@@ -82,8 +78,15 @@ unset($_SESSION['flash']);
         </p>
 
         <p>
-            <button type="submit">Simpan Perubahan</button>
-            <a href="list.php">Batal</a>
+        <div class="form-actions">
+            <button type="submit" class="btn-simpan">
+                Simpan Perubahan
+            </button>
+
+            <a href="list.php" class="btn-batal">
+                Batal
+            </a>
+        </div>
         </p>
     </form>
 </section>
